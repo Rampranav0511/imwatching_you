@@ -1,8 +1,8 @@
 #include<stdio.h>
 struct header{
-	uint8_t slotsinuse;
-	uint8_t freespace_start;
-	uint8_t freespace_end;
+	uint16_t slotsinuse;
+	uint16_t freespace_start;
+	uint16_t freespace_end;
 };
 
 struct slot{
@@ -73,7 +73,7 @@ int compaction(uint8_t *buf){
 		 if(slot[i].length==0)
 			 continue;
 		 freeend-=s[i].length;//this serves two purposes , one being freeend adjust and lets us write at the perfect index
-		 memcpy(buf+freend,old+s[i].offset,s[i].length);//basically memcpy overwrites stuff asw
+		 memcpy(buf+freend,backupbuf+s[i].offset,s[i].length);//basically memcpy overwrites stuff asw
 		 s[i].offset=freend;
 	}
 	q->freespace_end=freend;//this was like a tracker so finally it adjusts to the freespace anyways
